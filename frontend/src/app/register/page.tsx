@@ -13,6 +13,7 @@ import { TaxLensLogo } from "@/components/brand/logo";
 import { Button, Card, Input, Label, Select } from "@/components/ui/primitives";
 import { PasswordInput } from "@/components/ui/password-input";
 import { apiFetch } from "@/lib/api";
+import type { User } from "@/lib/types";
 import { INDIAN_STATES } from "@/lib/gstin";
 
 const schema = z.object({
@@ -38,11 +39,11 @@ export default function RegisterPage() {
   const onSubmit = async (values: FormValues) => {
     setSubmitting(true);
     try {
-      const res = await apiFetch<{ verification_token_preview?: string | null }>("/auth/register", {
+      const res = await apiFetch<{ user: User; verification_token_preview?: string | null }>("/auth/register", {
         method: "POST",
         body: JSON.stringify(values),
       });
-      await qc.invalidateQueries({ queryKey: ["me"] });
+      qc.setQueryData(["me"], res.user);
       toast.success("Account created!");
       if (res.verification_token_preview) {
         toast.info(`Dev email verification token: ${res.verification_token_preview.slice(0, 12)}… (verify on Settings)`);

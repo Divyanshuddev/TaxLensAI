@@ -66,7 +66,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [notifOpen, setNotifOpen] = useState(false);
 
-  const { data: user, isLoading, isError } = useQuery<User>({
+  const { data: user, isLoading, isFetching, isError } = useQuery<User>({
     queryKey: ["me"],
     queryFn: () => apiFetch<User>("/auth/me"),
     retry: false,
@@ -81,13 +81,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   });
 
   useEffect(() => {
-    if (!isLoading && isError) {
+    if (!isLoading && !isFetching && isError && !user) {
       const publicTools = ["/calculator", "/gstin", "/rules", "/tax-intelligence"];
       if (!publicTools.some((p) => pathname.startsWith(p))) {
         router.replace(`/login?next=${encodeURIComponent(pathname)}`);
       }
     }
-  }, [isLoading, isError, pathname, router]);
+  }, [isLoading, isFetching, isError, user, pathname, router]);
 
   const unreadCount = notifications.filter((n) => !n.is_read).length;
 

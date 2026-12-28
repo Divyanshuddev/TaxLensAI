@@ -13,6 +13,7 @@ import { TaxLensLogo } from "@/components/brand/logo";
 import { Button, Card, Input, Label } from "@/components/ui/primitives";
 import { PasswordInput } from "@/components/ui/password-input";
 import { apiFetch } from "@/lib/api";
+import type { User } from "@/lib/types";
 
 const schema = z.object({
   email: z.string().email("Enter a valid email address."),
@@ -34,11 +35,14 @@ function LoginForm() {
   const onSubmit = async (values: FormValues) => {
     setSubmitting(true);
     try {
-      await apiFetch("/auth/login", { method: "POST", body: JSON.stringify(values) });
-      await qc.invalidateQueries({ queryKey: ["me"] });
+      const res = await apiFetch<{ user: User }>("/auth/login", {
+        method: "POST",
+        body: JSON.stringify(values),
+      });
+      qc.setQueryData(["me"], res.user);
       toast.success("Welcome back to TaxLens AI.");
       const next = params.get("next");
-      router.push(next && next.startsWith("/") ? next : "/overview");
+      router.push(next && next.startsWith("/") && !next.startsWith("//") ? next : "/overview");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Sign in failed.");
     } finally {
