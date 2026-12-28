@@ -1,0 +1,110 @@
+[
+  {
+    "slug": "cbic-gst",
+    "name": "Central Board of Indirect Taxes and Customs (CBIC)",
+    "authority": "Ministry of Finance, Government of India",
+    "base_url": "https://cbic-gst.gov.in/",
+    "source_type": "portal",
+    "jurisdiction": "India (Central)",
+    "categories": ["restaurant", "grocery", "retail", "ecommerce", "hotel", "telecom", "internet", "hospital", "pharmacy", "insurance", "education", "professional", "subscription", "vehicle"],
+    "sync_mode": "manual_assisted",
+    "sync_enabled": false,
+    "notes": "Primary source for CGST/IGST rate notifications, circulars, and amendments. Requires manual PDF/notification review when automated feeds are unavailable."
+  },
+  {
+    "slug": "gst-portal",
+    "name": "Goods and Services Tax Portal",
+    "authority": "GSTN, Government of India",
+    "base_url": "https://www.gst.gov.in/",
+    "source_type": "portal",
+    "jurisdiction": "India (Central)",
+    "categories": ["restaurant", "retail", "ecommerce", "hotel", "telecom", "professional"],
+    "sync_mode": "manual_assisted",
+    "sync_enabled": false,
+    "notes": "Official taxpayer search (https://services.gst.gov.in/services/searchtp) is protected by CAPTCHA; TaxLens AI never bypasses CAPTCHAs and links users directly or uses authorized GSP APIs when configured."
+  },
+  {
+    "slug": "gst-council",
+    "name": "GST Council Secretariat",
+    "authority": "GST Council, Government of India",
+    "base_url": "https://gstcouncil.gov.in/",
+    "source_type": "portal",
+    "jurisdiction": "India (Central & States)",
+    "categories": ["restaurant", "grocery", "retail", "hotel", "hospital", "insurance", "education", "vehicle"],
+    "sync_mode": "manual_assisted",
+    "sync_enabled": false,
+    "notes": "Council meeting recommendations including the 56th GST Council Meeting (September 2025) GST 2.0 rate rationalization."
+  },
+  {
+    "slug": "india-code",
+    "name": "India Code Digital Repository",
+    "authority": "Ministry of Law and Justice, Government of India",
+    "base_url": "https://www.indiacode.nic.in/",
+    "source_type": "portal",
+    "jurisdiction": "India (Central)",
+    "categories": ["restaurant", "retail", "grocery", "ecommerce", "hospital", "insurance", "banking", "property_registration"],
+    "sync_mode": "manual_assisted",
+    "sync_enabled": false,
+    "notes": "Authoritative repository of Central Acts including CGST Act 2017, Consumer Protection Act 2019, and Legal Metrology Act 2009."
+  },
+  {
+    "slug": "consumer-affairs",
+    "name": "Department of Consumer Affairs & CCPA",
+    "authority": "Ministry of Consumer Affairs, Food & Public Distribution",
+    "base_url": "https://consumeraffairs.nic.in/",
+    "source_type": "portal",
+    "jurisdiction": "India (Central)",
+    "categories": ["restaurant", "grocery", "retail", "ecommerce", "hotel", "telecom", "pharmacy"],
+    "sync_mode": "manual_assisted",
+    "sync_enabled": false,
+    "notes": "Publishes CCPA guidelines (including 2022 service charge guidelines) and Legal Metrology (Packaged Commodities) Rules, 2011."
+  },
+  {
+    "slug": "nch",
+    "name": "National Consumer Helpline (NCH 1915)",
+    "authority": "Department of Consumer Affairs, Government of India",
+    "base_url": "https://consumerhelpline.gov.in/",
+    "source_type": "portal",
+    "jurisdiction": "India (Central)",
+    "categories": ["restaurant", "grocery", "retail", "ecommerce", "electricity", "water", "gas", "telecom", "internet", "hospital", "pharmacy", "hotel", "travel", "banking"],
+    "sync_mode": "manual_assisted",
+    "sync_enabled": false,
+    "notes": "Official consumer grievance redressal portal. Complaints are never auto-submitted without user approval and authorized integration."
+  },
+  {
+    "slug": "data-gov-in",
+    "name": "Open Government Data (OGD) Platform India",
+    "authority": "National Informatics Centre, Government of India",
+    "base_url": "https://data.gov.in/",
+    "source_type": "api",
+    "jurisdiction": "India (Central & States)",
+    "categories": ["electricity", "water", "gas", "fuel", "government_fee", "travel"],
+    "sync_mode": "manual_assisted",
+    "sync_enabled": false,
+    "notes": "Open datasets API requires a registered OGD API key for programmatic downloads."
+  },
+  {
+    "slug": "finmin",
+    "name": "Ministry of Finance",
+    "authority": "Government of India",
+    "base_url": "https://finmin.gov.in/",
+    "source_type": "portal",
+    "jurisdiction": "India (Central)",
+    "categories": ["banking", "insurance", "vehicle", "fuel", "government_fee"],
+    "sync_mode": "manual_assisted",
+    "sync_enabled": false,
+    "notes": "Central tax policy notifications and Union Budget amendments."
+  },
+  {
+    "slug": "pib",
+    "name": "Press Information Bureau (PIB)",
+    "authority": "Ministry of Information and Broadcasting, Government of India",
+    "base_url": "https://pib.gov.in/",
+    "source_type": "portal",
+    "jurisdiction": "India (Central)",
+    "categories": ["restaurant", "grocery", "retail", "hotel", "hospital", "insurance", "fuel"],
+    "sync_mode": "manual_assisted",
+    "sync_enabled": false,
+    "notes": "Official press releases summarizing GST Council outcomes, CCPA actions, and Legal Metrology advisories."
+  }
+]
